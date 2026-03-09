@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pioneering Avian Conservation with Aviant Apex</title>
+  <link rel="icon" href="favicon.ico">
+  <link href="https://fonts.bunny.net/css?family=Raleway:300,700" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary-light: oklch(0.69 0.13 85);
+      --primary: oklch(0.49 0.13 85);
+      --primary-dark: oklch(0.34 0.13 85);
+      --accent: oklch(0.55 0.15 45);
+      --surface: oklch(0.99 0.01 85);
+      --text-dark: oklch(0.20 0.05 85);
+      --text-light: oklch(0.98 0.01 85);
+    }
+    
+    body {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 300;
+      color: var(--text-dark);
+      background-color: var(--surface);
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--text-light);
+      padding: 0.75rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn-accent:hover {
+      background-color: oklch(0.65 0.15 45); /* Slightly lighter accent on hover */
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .card-thin-border {
+      border: 1px solid var(--primary-light);
+      border-radius: 12px;
+      padding: 1.5rem;
+      background-color: var(--surface);
+      transition: box-shadow 0.3s ease;
+    }
+    .card-thin-border:hover {
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1); /* shadow-grow effect */
+    }
+
+    .section-padding {
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
+    }
+
+    .shadow-grow-hover:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15); /* More pronounced shadow for general elements */
+    }
+
+    .image-zoom-hover {
+        overflow: hidden;
+    }
+    .image-zoom-hover img {
+        transition: transform 0.5s ease-in-out;
+    }
+    .image-zoom-hover:hover img {
+        transform: scale(1.05);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    select {
+      border: 1px solid var(--primary-light);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      background-color: var(--surface);
+      color: var(--text-dark);
+      width: 100%;
+    }
+    input::placeholder, textarea::placeholder {
+      color: oklch(0.40 0.05 85);
+    }
+
+    /* For accessibility: ensure text contrast over colored backgrounds */
+    .hero-section {
+      background-color: var(--primary);
+    }
+    .hero-section h1, .hero-section p {
+      color: var(--text-light);
+    }
+    .footer-section {
+        background-color: var(--primary-dark);
+        color: var(--text-light);
+    }
+    .footer-section h2, .footer-section h3 {
+        color: var(--text-light);
+    }
+    .footer-section a {
+        color: var(--accent);
+    }
+    .footer-section a:hover {
+        color: oklch(0.65 0.15 45);
+    }
+
+
+    /* Cookie Banner Styling */
+    #cookie-consent-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: var(--text-dark);
+      color: var(--text-light);
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      z-index: 1000;
+      font-size: 0.9rem;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    }
+    #cookie-consent-banner p {
+      margin: 0;
+      color: var(--text-light);
+    }
+    #cookie-consent-banner button {
+      background-color: var(--accent);
+      color: var(--text-light);
+      padding: 0.5rem 1.25rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+    #cookie-consent-banner button:hover {
+      background-color: oklch(0.65 0.15 45);
+    }
+    @media (min-width: 768px) {
+      #cookie-consent-banner {
+        flex-direction: row;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <header class="bg-surface shadow-md fixed top-0 left-0 w-full z-50 py-3 section-padding">
+    <nav class="container mx-auto flex flex-col md:flex-row items-center justify-between px-4">
+      <div class="flex items-center justify-center md:justify-start w-full md:w-auto mb-4 md:mb-0">
+        <a href="#" class="text-2xl font-bold text-primary-dark">Aviant Apex</a>
+      </div>
+      <div class="flex flex-col md:flex-row items-center justify-between w-full md:w-auto gap-4">
+        <ul class="flex flex-col md:flex-row gap-4 md:gap-6 text-primary-dark font-semibold text-lg">
+          <li><a href="#about" class="hover:text-accent transition-colors duration-300">About Us</a></li>
+          <li><a href="#services" class="hover:text-accent transition-colors duration-300">Services</a></li>
+        </ul>
+        <ul class="flex flex-col md:flex-row gap-4 md:gap-6 text-primary-dark font-semibold text-lg">
+          <li><a href="#methodologies" class="hover:text-accent transition-colors duration-300">Methodologies</a></li>
+          <li><a href="#contact" class="btn-accent">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+<main>
+<style>
+  #privacy-policy-section {
+    padding-top: 7rem;
+  }
+</style>
+<section id="privacy-policy-section">
+    <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 2rem; margin-top: 0;">Privacy Policy</h2>
+    <p style="font-size: 1rem; line-height: 1.5; margin-bottom: 1.5rem;">
+        Aviant Apex is committed to protecting the privacy of our clients and website visitors. This Privacy Policy outlines how we collect, use, disclose, and protect information gathered through our site and in the course of providing our environmental consulting services, which include bird habitat restoration, ornithological surveys, migratory path analysis, avian impact assessments, and ecological landscaping.
+    </p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; margin-top: 2rem;">Information We Collect</h3>
+    <p style="font-size: 1rem; line-height: 1.5; margin-bottom: 1rem;">
+        We collect various types of information to provide and improve our services to you:
+    </p>
+    <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1.5rem;">
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">
+            <strong>Personal Information You Provide:</strong> This includes information you voluntarily provide when you enquire about our services, engage us for a project, subscribe to our newsletters, or communicate with us. This may include your name, organization name, email address, phone number, and any other details relevant to your specific inquiry or project.
+        </li>
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">
+            <strong>Usage Data:</strong> We may collect data on how our site is accessed and used. This Usage Data may include information such as your computer's Internet Protocol (IP) address, browser type, browser version, the pages of our site that you visit, the time and date of your visit, the time spent on those pages, unique device identifiers, and other diagnostic data.
+        </li>
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">
+            <strong>Environmental and Project-Specific Data:</strong> In the course of our consulting services, we may collect and process environmental data, avian observations, and project-specific details. This data is typically non-personal and aggregated, or, if pertaining to an individual's property, is treated with the utmost confidentiality under specific project agreements.
+        </li>
+    </ul>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; margin-top: 2rem;">How We Use Your Information</h3>
+    <p style="font-size: 1rem; line-height: 1.5; margin-bottom: 1rem;">
+        Aviant Apex uses the collected data for various purposes:
+    </p>
+    <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1.5rem;">
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">To provide and maintain our services.</li>
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">To respond to your inquiries and fulfill your requests.</li>
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">To manage our relationship with you and provide customer support.</li>
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">To improve the content and functionality of our site.</li>
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">To conduct data analysis and research for service improvement.</li>
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">To send periodic emails regarding our services, news, or other relevant information, if you have opted in to receive such communications.</li>
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">To comply with legal obligations.</li>
+    </ul>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; margin-top: 2rem;">Disclosure of Your Information</h3>
+    <p style="font-size: 1rem; line-height: 1.5; margin-bottom: 1rem;">
+        We may disclose your personal information in the following situations:
+    </p>
+    <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1.5rem;">
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">
+            <strong>Service Providers:</strong> We may share your information with third-party vendors, consultants, and other service providers who perform services on our behalf (e.g., website hosting, analytics, email delivery). These parties are bound by contractual obligations to keep personal information confidential and use it only for the purposes for which we disclose it to them.
+        </li>
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">
+            <strong>Legal Requirements:</strong> We may disclose your Personal Data in the good faith belief that such action is necessary to: comply with a legal obligation; protect and defend the rights or property of Aviant Apex; prevent or investigate possible wrongdoing in connection with our services; protect the personal safety of users or the public; or protect against legal liability.
+        </li>
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">
+            <strong>Business Transfers:</strong> In the event of a merger, acquisition, or asset sale, your Personal Data may be transferred. We will provide notice before your Personal Data is transferred and becomes subject to a different Privacy Policy.
+        </li>
+    </ul>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; margin-top: 2rem;">Data Security</h3>
+    <p style="font-size: 1rem; line-height: 1.5; margin-bottom: 1rem;">
+        The security of your data is important to us. We implement appropriate technical and organizational measures designed to protect your personal data from accidental loss and from unauthorized access, use, alteration, and disclosure. However, please remember that no method of transmission over the Internet or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your Personal Data, we cannot guarantee its absolute security.
+    </p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; margin-top: 2rem;">Your Data Protection Rights (GDPR)</h3>
+    <p style="font-size: 1rem; line-height: 1.5; margin-bottom: 1rem;">
+        If you are a resident of the European Economic Area (EEA), you have certain data protection rights. We aim to take reasonable steps to allow you to correct, amend, delete, or limit the use of your Personal Data.
+    </p>
+    <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1.5rem;">
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">The right to access, update or delete the information we have on you.</li>
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">The right of rectification.</li>
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">The right to object.</li>
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">The right of restriction.</li>
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">The right to data portability.</li>
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.75rem;">The right to withdraw consent.</li>
+    </ul>
+    <p style="font-size: 1rem; line-height: 1.5; margin-bottom: 1.5rem;">
+        Please note that we may ask you to verify your identity before responding to such requests. You have the right to complain to a Data Protection Authority about our collection and use of your Personal Data. For more information, please contact your local data protection authority in the EEA.
+    </p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; margin-top: 2rem;">Changes to This Privacy Policy</h3>
+    <p style="font-size: 1rem; line-height: 1.5; margin-bottom: 1.5rem;">
+        We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page. We will let you know via email and/or a prominent notice on our site, prior to the change becoming effective and update the "last updated" date at the top of this Privacy Policy. You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.
+    </p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; margin-top: 2rem;">Contact Us</h3>
+    <p style="font-size: 1rem; line-height: 1.5; margin-bottom: 1rem;">
+        If you have any questions about this Privacy Policy, please contact us:
+    </p>
+    <ul style="list-style: none; padding-left: 0; margin-bottom: 0;">
+        <li style="font-size: 1rem; line-height: 1.5; margin-bottom: 0.5rem;">By mail: Aviant Apex, 48-25 43rd Street, New York, New York, 11377, USA</li>
+    </ul>
+</section>
+</main>
+<footer id="contact" class="footer-section section-padding">
+    <div class="container mx-auto px-4 py-8">
+      <h2 class="text-3xl md:text-4xl text-center mb-8">Partner with Aviant Apex</h2>
+      <p class="text-lg text-center mb-10 font-light max-w-2xl mx-auto">Connect with our New York office to discuss your environmental consulting needs. We are eager to bring our expertise to your next project, ensuring sustainable and ecologically sound outcomes.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16">
+        <div class="flex flex-col gap-4 text-center md:text-left">
+          <h3 class="text-xl font-bold mb-2">Our Office</h3>
+          <p class="font-light">48-25 43rd Street, New York, New York, 11377, USA</p>
+          <p class="font-light">Phone: +13052088486</p>
+          <p class="font-light">Email: <a href="mailto:info@aviantapex.com" class="hover:underline">info@aviantapex.com</a></p>
+          <div class="rounded-xl overflow-hidden mt-4 shadow-grow-hover">
+            <iframe
+              width="100%"
+              height="250"
+              frameborder="0"
+              style="border:0"
+              src="https://www.google.com/maps/embed/v1/place?q=New%20York,USA&zoom=10&key=YOUR_GOOGLE_MAPS_API_KEY"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-bold mb-4 text-center md:text-left">Request a Consultation</h3>
+          <form class="flex flex-col gap-4">
+            <input type="text" placeholder="Name" required class="font-light">
+            <input type="email" placeholder="Email Address" required class="font-light">
+            <select class="font-light">
+              <option value="">Select Service of Interest</option>
+              <option value="Habitat Restoration">Habitat Restoration</option>
+              <option value="Surveying">Surveying</option>
+              <option value="Impact Assessment">Impact Assessment</option>
+              <option value="Other">Other</option>
+            </select>
+            <textarea placeholder="Project Details" rows="4" class="font-light"></textarea>
+            <button type="submit" class="btn-accent shadow-grow-hover w-full md:w-auto self-center md:self-start">Request Consultation</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="text-center mt-12 pt-6 border-t border-primary-light border-opacity-30">
+        <p class="text-sm font-light">&copy; 2024 Aviant Apex. All rights reserved.</p>
+        <p class="text-sm mt-2">
+            <a href="./privacy.html" class="text-text-light hover:underline px-2">Privacy Policy</a> | 
+            <a href="./tos.html" class="text-text-light hover:underline px-2">Terms of Service</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cookie-consent-banner" class="hidden">
+    <p>We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies.</p>
+    <button id="accept-cookies">Accept</button>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cookiePrefix = 'consent_'; 
+      const cookieName = `${cookiePrefix}${Math.random().toString(36).substring(7)}`; 
+      const cookieBanner = document.getElementById('cookie-consent-banner');
+      const acceptButton = document.getElementById('accept-cookies');
+
+      function getCookie(name) {
+        const nameEQ = name + "=";
+        const ca = document.cookie.split(';');
+        for (let i = 0; i < ca.length; i++) {
+          let c = ca[i];
+          while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+          if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+        }
+        return null;
+      }
+
+      function setCookie(name, value, days) {
+        let expires = "";
+        if (days) {
+          const date = new Date();
+          date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+          expires = "; expires=" + date.toUTCString();
+        }
+        document.cookie = name + "=" + (value || "") + expires + "; path=/";
+      }
+
+      const userConsent = getCookie(cookieName);
+
+      if (!userConsent) {
+        cookieBanner.classList.remove('hidden');
+      }
+
+      acceptButton.addEventListener('click', () => {
+        setCookie(cookieName, 'true', 365); // Consent for 1 year
+        cookieBanner.classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
